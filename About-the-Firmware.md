@@ -6,7 +6,8 @@ Firmware images provided are:
 
  - TA.NexDome.Rotator.hex  
  - TA.NexDome.Shutter.hex  
- - TA.XBeeFactoryReset.hex  
+ - TA.XBeeFactoryReset.hex (diagnostic use only - see [Troubleshooting][shoot]) 
+ - TA.NexDome.EraseSettings.hex (diagnostic use only - see [Troubleshooting][shoot])
 
  The files are precompiled firmware images that can be directly uploaded to an Arduino single-board computer (NexDome uses Arduino Leonardo).
 
@@ -33,11 +34,13 @@ Firmware images provided are:
 
 #### When to Use It
 
-In normal use, this image should not be used. It is not needed for normal firmware operation because the firmware already contains code to reset the XBee to factory defaults at every startup.
+In normal use, this image should not be used. It is not needed for normal firmware operation because the firmware already contains code to reset the XBee to factory defaults at every reboot.
 
-Older firmware does not reset the XBee module so may not work once newer firmware has been used. This formware image was created to facilitate _downgrade_ to lder firmware during alpha and beta testing. It should not be used for any reason other than to downgrade to older firmware.
+Older firmware does not reset the XBee module so may not work once newer firmware has been used. This firmware image was created to facilitate _downgrade_ to older firmware during alpha and beta testing. It should not be used for any reason other than to downgrade to older firmware.
 
-### TA.ClearEeprom.hex
+Please note: downgrading to old firmware is not supported because it is known to cause issues. If you do so, you are on your own. Please see [Troubleshooting][shoot] for more details.
+
+### TA.NexDome.EraseSettings.hex
 
 This firmware clears the EEPROM (nonvolatile) memory. The firmware stores settings in the EEPROM memory so this has the effect of clearing the firmware settings to factory defaults.
 
@@ -45,4 +48,6 @@ Note: If the firmware is updated and there is a change in the major version numb
 
 #### When to Use It
 
-This firmware image should not normally be used. During testing, we encountered a rare situation where EEPROM corruption could cause the firmware not to work. In that situation (EEPROM curruption) sometimes clearing the EEPROM can recover a stuck board.
+This firmware image should not normally be used. During testing, we encountered a rare situation where EEPROM corruption could cause the firmware to behave erratically. In that situation (EEPROM curruption) sometimes clearing the EEPROM can recover a stuck board. See [Troubleshooting][shoot] for more information
+
+[shoot]: /Troubleshooting.md "Troubleshooting issues"
