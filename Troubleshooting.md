@@ -16,7 +16,19 @@ This condition has been observed when V3 firmware has been used, then downgraded
 
 ### Fix
 
-Settings can be reset to factory defaults by uploading a special firmware image, called `EEClear.hex`.
+If you have a terminal emulator, such as PuTTY, Hyperterm, the Arduino IDE Serial Monitor or equivalent, you can connect to the rotator and shutter units and reset the settings to factory defaults. Serial parameters are: 115200 baud, no parity, 8 data bits, 1 stop bit (115200-N-8-1). Issue the following commands and power-cycle the unit:
+
+Rotator:
+  `@ZDR`
+  `@ZWR`
+
+Shutter:
+  `@ZDS`
+  `@ZWS`
+
+Then power-cycle the device and it should boot up with factory defaults.
+
+If that doesn't work or if you don't have a terminal emulator, then settings can be reset to factory defaults by uploading a special firmware image, called `EEClear.hex`.
 
 1. Download the `EEClear.hex` firmware image from the [download page][downloads], and drop it into the `C:\NexDome-Firmware` directory.
 2. Open the ASCOM driver (but do not connect) and open the settings page. You can reach this page by using the `Setup` button in the driver's status display.
