@@ -2,11 +2,11 @@ https://www.facebook.com/tom.gwilym/videos/pcb.895701387470536/10218940060989161
 
 # Troubleshooting Issues
 
-## Dome Rotation Toggle Switch Operates in Small Busrsts
+## Dome Rotation or Shutter Toggle Switch Operates in Small Busrsts
 
 **EEPROM (settings) may be corrupted**.
 
-The firmware should rotate the dome at least one full rotation with a single press of the rocker switch in either direction. If it does not do so, this may indicate that the settings are corrupted and that the firmware thinks you have a very tiny dome!
+The firmware should rotate the dome at least one full rotation or fully open/close the shutter with a single press of the rocker switch in either direction. If it does not do so, this may indicate that the settings are corrupted and that the firmware thinks you have a very tiny dome!
 
 An example of this condition can be seen on the [Facebook page of a NexDome user][intermittent-rotation].
 
@@ -70,6 +70,20 @@ If you need to decrease motor speed or increase acceleration ramp time, then tha
 - Check that DIP switches on the stepper driver module are set according to factory defaults.
 - Try _increasing_ the acceleration ramp time (Setup dialog)
 - Try _decreasing_ the motor maximum speed (setup dialog)
+
+## Dome or Shutter Moves in the Wrong Direction
+
+This can occur due to variations in how the motors are wired. There are many ways to wire stepper motors and none of them are harmful to the electronics. if the motor wires are not corrected to the correct terminals on the stepper motor drive module. This has been found to be the case in some units. We have seen instancesThere can be variation in the wire colours when the stepper motors are made
+
+### Actions
+
+Pull out the green 4-way connector where the motor wires enter the stepper drive module. The connector will come out with the wires still attached. Make sure the power is off before connecting or disconnecting any wires or connectors.
+
+We suggest wiring from left to right: Red-Blue-Green-Black.
+
+Re-plug the connector and re-test. The dome should rotate such that azimuth increases clockwise.
+
+Note: if there is inconsistent operation when controlled by software vs. the toggle switch, then the toggle switch wires might be reversed. You can either reverse the order of the wires at the X4 terminal block, or pop the switch out of the enclosure, rotate it 180 degrees and snap it back in.
 
 
 
