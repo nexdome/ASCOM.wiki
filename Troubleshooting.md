@@ -79,7 +79,7 @@ This can occur due to variations in how the motors are wired. There are many way
 
 Pull out the green 4-way connector where the motor wires enter the stepper drive module. The connector will come out with the wires still attached. Make sure the power is off before connecting or disconnecting any wires or connectors.
 
-We suggest wiring from left to right: Red-Blue-Green-Black.
+We suggest wiring from left to right: Black-Green-Red-Blue. This is the normal wiring for units delivered from the factory. If this still doesn't resolve your issue, then you should probably contact NexDome for advice.
 
 Re-plug the connector and re-test. The dome should rotate such that azimuth increases clockwise.
 
