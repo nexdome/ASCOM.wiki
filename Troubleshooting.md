@@ -7,6 +7,10 @@ https://www.facebook.com/tom.gwilym/videos/pcb.895701387470536/10218940060989161
 You may have an incorrect setting for the maximum shutter travel.
 This may be due to corrupted EEPROM (settings).
 
+### Details
+
+This condition has been observed when V3 firmware has been used, then downgraded to V2 firmware, then up to V3 again. V3 firmware attempts to validate the settings by writing a 'fingerprint' but in the scenario described, this appears to not always work, leaving the settings corrupted and causing erratic operation.
+
 ### Fix
 
 We suggest [resetting to factory defaults][reset].
@@ -14,6 +18,10 @@ We suggest [resetting to factory defaults][reset].
 ## Erratic Rotation or Shutter Operation
 
 This is usually a sign of incorrect or corrupted settings.
+
+### Details
+
+This condition has been observed when V3 firmware has been used, then downgraded to V2 firmware, then up to V3 again. V3 firmware attempts to validate the settings by writing a 'fingerprint' but in the scenario described, this appears to not always work, leaving the settings corrupted and causing erratic operation.
 
 ### Fix
 
