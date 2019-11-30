@@ -52,7 +52,7 @@ If in doubt, the ASCOM driver (open source) serves as a reference implementation
 
 Cmd | Targets | Parameter | Default | Min | Max | Response   | Example    | Description
 --- | ------- | --------- | ------- | --- | --- | ---------- | ---------- | -----------------------------------------------------------------------------
-AR  | RS      | none      |         |     |     | :ARddddd#  | @ARR       | Read acceleration ramp time in milliseconds
+AR  | RS      | none      |         |     |     | :ARtddddd#  | @ARR      | Read acceleration ramp time in milliseconds
 AW  | RS      | ddddd     | 1500    | 100 |     | :AWt#      | @AWS,1000  | Write acceleration ramp time
 CL  | S       |           |         |     |     | :CLS#      | @CLS       | Close the shutter (see [event notifications][Events])
 DR  | R       | none      |         |     |     | :DRRddddd# | @DRR       | Read Dead-zone in steps (153 steps = 1 degree)
