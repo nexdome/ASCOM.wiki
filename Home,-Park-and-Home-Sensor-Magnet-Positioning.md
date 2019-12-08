@@ -1,15 +1,15 @@
 The NexDome Rotator control system defines two well-known positions:
 
-1. The **Home** position
+1. The **Home Sensor Azimuth**
 2. The **Park** position
 
 These positions need to be carefully set during installation and commissioning, and will likely not need to change thereafter.
 
-The Home position should be established first before the park position, since the Park position depends on the fixed positioning reference provided by the home sensor.
+The Home sensor azimuth should be established first before the park position, since the Park position depends on the fixed positioning reference provided by the home sensor.
 
-## Home Position
+## Home Sensor Azimuth
 
-The Home position is a fixed reference point from which to measure the absolute rotation position, or azimuth. Azimuth is measured from true north and increases clockwise. It can be anywhere around the dome circumference and the control software needs to be configured correctly. 
+The Home sensor azimuth is a fixed reference point from which to measure the absolute rotation position, or azimuth. Azimuth is measured from true north and increases clockwise. It can be anywhere around the dome circumference and the control software needs to be configured correctly. 
 
 The home position depends on several variables:
 
