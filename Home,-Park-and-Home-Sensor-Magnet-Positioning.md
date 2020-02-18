@@ -7,6 +7,14 @@ These positions need to be carefully set during installation and commissioning, 
 
 The Home sensor azimuth should be established first before the park position, since the Park position depends on the fixed positioning reference provided by the home sensor.
 
+**Important Definition**: `Home` is a calibration process, not a position or state. When the calibration process completes successfully, rotational positioning is calibrated and should correspond to real-world azimuths, as long as the sensor has been installed and configured correctly. The `Homed` status flag reported in the `:SER` response indicates the result of a homing (`@GHR`) operation; it does not indicate that the dome is in any particular position nor does it indicate the state of the magnetic sensor. It is _only_ an indication of whether the the calibration process succeeded or failed. Therefore client applications must not use this status flag as an indication that the dome is in any particular position.
+
+One implication of this is that the rotator firmware does not have any concept of a home 'position' that you can go to. The rotator can only be positioned by issuing normal _go to azimuth_ commands: `@GAR` or `@GSR`.
+
+This definition was adopted because the home position sensor is a magnetic device that activates over a region of several degrees of azimuth. Therefore, the "home sensor" being active does not accurately indicate that the rotator is in any particular position and the firmware does not report the state of this sensor to the client application.
+
+Client applications are free to introduce the concept of a home position at the application level but the client application must then provide its own interpretation of what it means to be "at home" and this has no meaning within the firmware. If the application wishes to know the position of the sensor (not reccomended) then it may obtain this using the `@HRR` command, but be sure to understand how that value is defined (see below).
+
 ## Home Sensor Azimuth
 
 The Home sensor azimuth is a fixed reference point from which to measure the absolute rotation position, or azimuth. Azimuth is measured from true north and increases clockwise. It can be anywhere around the dome circumference and the control software needs to be configured correctly. 

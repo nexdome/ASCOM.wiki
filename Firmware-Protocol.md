@@ -50,6 +50,8 @@ Unless otherwise specified, the range of step values is 0 to 4,294,967,295 (2^32
 Due to firmware resource constraints, range checking for "sensible settings" is left to driver and application developers.
 If in doubt, the ASCOM driver (open source) serves as a reference implementation.
 
+This table is valid for firmware version 3.3.0 or later.
+
 Cmd | Targets | Parameter | Default | Min | Max | Response   | Example    | Description
 --- | ------- | --------- | ------- | --- | --- | ---------- | ---------- | -----------------------------------------------------------------------------
 AR  | RS      | none      |         |     |     | :ARtddddd#  | @ARR      | Read acceleration ramp time in milliseconds
@@ -58,8 +60,9 @@ CL  | S       |           |         |     |     | :CLS#      | @CLS       | Clos
 DR  | R       | none      |         |     |     | :DRRddddd# | @DRR       | Read Dead-zone in steps (153 steps = 1 degree)
 DW  | R       | ddddd     | 300     | 0   |     | :DWR#      | @DWR,300   | Write Dead-zone in steps [0..10000] default 300
 FR  | RS      | none      |         |     |     | :FRstring# | @FRR       | Reads the semantic version (SemVer) string of the firmware.
-GA  | R       | ddd       |         | 0   | 359 | :GAR#      | @GAR,180   | Goto Azimuth (param: integer degrees)
-GH  | R       | none      |         |     |     | :GHR#      | @GHR       | Rotates clockwise until the home sensor is detected and synchronizes the azimuth to the home position.
+GA  | R       | ddd       |         | 0   | 359 | :GAR#      | @GAR,180   | Rotates to the specified azimuth in the shortest direction.
+GH  | R       | none      |         |     |     | :GHR#      | @GHR       | Calibrate rotational positioning by rotating clockwise until the home sensor is detected.
+GS  | R       | ddddd     |         | 0   | @RR | :GSR#      | @GSR,1000  | Rotates to the specified whole step position in the shortest direction.
 HR  | R       | none      |         |     |     | :HRRddddd# | @HRR       | Home position Read (steps clockwise from true north)
 HW  | R       | ddddd     | 0       | 0   | @RR | :HWR#      | @HWR,1000  | Home position Write (seps clockwise from true north)
 OP  | S       |           |         |     |     | :OPS#      | @OPS       | Open the shutter (see [event notifications][Events])
@@ -76,6 +79,7 @@ VW  | S       | ddddd     | 800     | 32  |     | :VWS#      | @VWS,10000 | Velo
 ZD  | RS      | none      |         |     |     | :ZDt#      | @ZDR       | Load factory defaults into working settings (does not save)
 ZR  | RS      | none      |         |     |     | :ZRt#      | @ZRR       | Load saved settings from EEPROM into memory
 ZW  | RS      | none      |         |     |     | :ZWt#      | @ZWR       | Write working settings to EEPROM
+ZZ  | RS      | none      |         |     |     | none       | @ZZR       | Reboot the microprocessor (note: there are reports that this is not reliable).
 
 ## Event Notifications
 
@@ -95,7 +99,7 @@ Pddddd          | Rotator position (ddddd = **signed** decimal integer)
 Sddddd          | Shutter position (ddddd = **signed** decimal integer)
 :SER,p,a,c,h,d# | Rotator status report. Sent when the rotator motor stops or when requested by @SRR
                 |  p = current azimuth position in whole steps,  
-                |  a = AtHome (1 = home sensor active, 0 = home sensor inactive)
+                |  a = Homed (1 = homing successful, 0 = homing failed)
                 |  c = dome circumference in whole steps
                 |  h = home position sensor location, in whole steps clockwise from true north
                 |  d = dead zone (smallest allowed movement in steps)
@@ -117,7 +121,7 @@ Sddddd          | Shutter position (ddddd = **signed** decimal integer)
 Position updates occur about every 250 milliseconds while motion is occurring.
 When motion ceases, an SER or SES status event is emitted and this indicates that motion of the corresponding motor has ceased.
 
-Important: Don't assume that the motors will only move when requested bu the application.
+Important: Don't assume that the motors will only move when requested by the application.
 Motors can move for a variety of reasons, including:
 
 - because the user is pressing the toggle switch
@@ -128,7 +132,10 @@ Therefore, applications must be prepared to accept event notifications even if t
 
 ## Other Output
 
-It is possible that other undocumented output may be produced and the host application should be constructed in such a way that this output is ignored.
-Undocumented/Diagnostic output should not be relied upon by a host application for any purpose as it may change without notice.
+**Read this carefully - it will have implications for client application design**
+
+It is a near certainty that other undocumented output may be produced and the host application must be constructed in such a way that this output is ignored. Undocumented output will change from version to version, so do not rely on any observed undocumented behaviour.
+
+**Undocumented/Diagnostic output should not be relied upon by a client application for any purpose as it may change without notice**.
 
 [Events]: #EventNotifications "Notifications that can occur at any time"
