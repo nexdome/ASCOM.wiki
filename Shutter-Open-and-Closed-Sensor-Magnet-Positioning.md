@@ -1,3 +1,5 @@
+# Shutter Open and Closed Sensor Positioning #
+
 Correct operation of the shutter relies on careful positioning of the Open/Close sensor magnets. Some experimentation may be needed to get the position just right.
 
 The aim is to place the magnet as close to the end of travel as possible, so that the shutter _just_ stops a hair short of the end of travel, but not so far that it "crashes" into the physical limit of travel.

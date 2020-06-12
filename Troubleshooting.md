@@ -1,6 +1,27 @@
-https://www.facebook.com/tom.gwilym/videos/pcb.895701387470536/10218940060989161/?type=3&theater&ifg=1
-
 # Troubleshooting Issues
+
+## Shutter Doesn't Fully Close
+
+Possible causes:
+1. Close position sensor installed incorrectly (see [Shutter Open and Closed Sensor Positioning][open-close-sensor]).
+2. Mechanical slippage in the shutter mechanism causes the firmware to lose track of its position
+
+In the case of mechanical slippage, the first course of action should be to address the mechanical issue. Reliable firmware operation depends on correct and smooth mechanical operation as a prerequisite, and no amount of changing settings or adding fixes to the firmware is going to change that. It is not possible to create a "software victory over hardware".
+
+Once you have resolved the mechanical issue, then the firmware can be resynchronized by manually moving it to the fully closed position using the toggle switch. When the closed sensor is detected, the firmware will re-sync its zero position automatically.
+
+If you are using the dome remotely and need to close the shutter in an emergency, if you can log in and get terminal access, then you can force-update the firmware's current position. If you write a large step position and then issue the close command, the shutter will close either until it reaches the sensor or the zero step position. Proceed as follows:
+
+1. Use a terminal emulator such as PuTTY to connect to the rotator's serial port. Make sure you have closed down any software that might be holding the serial port open.
+2. Issue the command `@FRR` to check your connection. You should see the firmware version string reported.
+3. Determine the shutter's current position by issuing the command `@PRS` (position read shutter). You can use this value to assess whether the shutter's position appears to be accurate.
+4. Determine the shutter's maximum step position by issuing `@RRS` (Range Read Shutter). Make a note of the returned maximum position.
+5. Force teh shutter's current position to be the maximum, with `@PWS,12345` (Position Write Shutter - replace `12345` with the maximum step position obtained in the previous step).
+6. Issue the close command: `@CLS`. The shutter should close all the way.
+
+Refer to the documentation for a [full list of firmware commands][firmware-protocol].
+
+Don't forget to fix the mechanical issue as soon as possible, or the problem _will_ recur.
 
 ## Shutter Only Opens Part way
 
@@ -92,3 +113,5 @@ Note: if there is inconsistent operation when controlled by software vs. the tog
 [eeclear]: https://github.com/nexdome/EEClear/releases/latest "Erase Persistent Settings firmware downloads"
 [intermittent-rotation]: https://www.facebook.com/tom.gwilym/videos/pcb.895701387470536/10218940060989161/?type=3&theater&ifg=1 "Video of incorrect rocker switch operation"
 [reset]: Reset-to-factory-Defaults.md "How to reset the firmware to factory defaults"
+[open-close-sensor]: Shutter-Open-and-Closed-Sensor-Magnet-Positioning.md "How to install or adjust the open/closed sensors and magnets"
+[firmware-protocol]: Firmware-Protocol.md "Full list of firmware commands"
