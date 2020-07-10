@@ -1,8 +1,6 @@
-# Shutter Auto-Close and Low Battery Detection #
+# Firmware Operation #
 
-## Firmware Operation ##
-
-### Voltage Monitoring ###
+## Voltage Monitoring ##
 
 All firmware versions from 3.0.0 have monitored the shutter battery voltage and reported it via a notification.
 
@@ -20,7 +18,7 @@ This is due to the design of the measurement circuitry and the inherent variabil
 The voltage may be computed as: `V = 1023.0 / 15.0 * ADU`.
 The theoretical range of values is 0 ADU (0 Volts) to 1023 ADU (15.0 Volts).
 
-### Auto-Close ###
+## Auto-Close ##
 
 From firmware version 3.4.0 the shutter firmware has the ability to auto-close if a low battery condition is detected.
 Two new commands were added to support this feature:
@@ -46,9 +44,9 @@ A return to nominal voltage may be inferred by the absence of two notifications 
 Alternatively, clients can use the battery coltage notifications to extract the ADU value, compute the voltage and perform their own low voltage detection logic.
 The firmware's 30 second moving average algorithm should help to prevent erroneous detections.
 
-## Practical Considerations ##
+# Practical Considerations #
 
-### Determining Your Low Battery Threshold ###
+## Determining Your Low Battery Threshold ##
 
 Due to inherent variability in measurements and different battery chemistry characteristics, it is impossible to give a predetermined value for the low voltage threshold.
 This value will have to be determined by experiment, by every user and will most likely be different for each installation.
@@ -66,7 +64,7 @@ When deciding on your low battery threshold, remember to allow a surplus so that
 If your battery voltage falls too low, you may damage the battery and the microprocessor operation may become unreliable due to insufficient power.
 Therefore, it is probably better to be conservative in your decision making.
 
-### Implications of Battery Voltage ###
+## Implications of Battery Voltage ##
 
 Battery discharge characteristics are complex and multi-demensional and depend on factors such as:
 
