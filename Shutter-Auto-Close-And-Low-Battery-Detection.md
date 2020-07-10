@@ -41,7 +41,7 @@ Auto-close is completely implemented in the shutter firmware so it does not requ
 
 Clients may use the `:Volts#` notification to detect a low battery condition.
 A return to nominal voltage may be inferred by the absence of two notifications (i.e. no notifications for at least 60 seconds).
-Alternatively, clients can use the battery coltage notifications to extract the ADU value, compute the voltage and perform their own low voltage detection logic.
+Alternatively, clients can use the battery voltage notifications to extract the ADU value, compute the voltage and perform their own low voltage detection logic.
 The firmware's 30 second moving average algorithm should help to prevent erroneous detections.
 
 # Practical Considerations #
@@ -51,7 +51,7 @@ The firmware's 30 second moving average algorithm should help to prevent erroneo
 Due to inherent variability in measurements and different battery chemistry characteristics, it is impossible to give a predetermined value for the low voltage threshold.
 This value will have to be determined by experiment, by every user and will most likely be different for each installation.
 
-According to Battery University, a lead-acid cell is fully charged at 2.2 Volts and fully discharged at 1.75 Volts.
+According to [Battery University][ubatt], a lead-acid cell is fully charged at 2.2 Volts and fully discharged at 1.75 Volts.
 For a nominal 12 Volt battery with 6 cells in series, the fully charged voltage will be 13.2 Volts and the fully discharged voltage will be 10.5 Volts.
 **Discharging a 12 Volt lead-acid battery below 10.5 Volts will permanently damage the cell**.
 
@@ -83,3 +83,5 @@ Lithium based batteries (such as LiFePO4) have a much flatter voltage curve whic
 ![Example battery discharge curves](https://www.zwerfcat.nl/images/920.png)
 
 This can make voltage-based detection of the charge state quite tricky and you may have to adapt your strategy to the characteristics of the battery you are using.
+
+[ubatt]: https://batteryuniversity.com/ "a free educational website offering hands-on battery information to engineers, educators, media, students and battery users alike."
