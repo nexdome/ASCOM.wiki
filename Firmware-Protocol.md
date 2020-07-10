@@ -54,8 +54,10 @@ This table is valid for firmware version 3.3.0 or later.
 
 Cmd | Targets | Parameter | Default | Min | Max | Response   | Example    | Description
 --- | ------- | --------- | ------- | --- | --- | ---------- | ---------- | -----------------------------------------------------------------------------
-AR  | RS      | none      |         |     |     | :ARtddddd#  | @ARR      | Read acceleration ramp time in milliseconds
+AR  | RS      | none      |         |     |     | :ARtddddd# | @ARR       | Read acceleration ramp time in milliseconds
 AW  | RS      | ddddd     | 1500    | 100 |     | :AWt#      | @AWS,1000  | Write acceleration ramp time
+BR  | S       |           |         | 0   | 1023| :BRSdddd#  | @BRS       | Read battery low voltage threshold in ADUs
+BW  | S       | dddd      | 0       | 0   | 1023| :BWS#      | @BWS,890   | Write battery low voltage threshold in ADUs
 CL  | S       |           |         |     |     | :CLS#      | @CLS       | Close the shutter (see [event notifications][Events])
 DR  | R       | none      |         |     |     | :DRRddddd# | @DRR       | Read Dead-zone in steps (153 steps = 1 degree)
 DW  | R       | ddddd     | 300     | 0   |     | :DWR#      | @DWR,300   | Write Dead-zone in steps [0..10000] default 300
@@ -98,16 +100,16 @@ XB->Online      | Communications link established
 Pddddd          | Rotator position (ddddd = **signed** decimal integer)
 Sddddd          | Shutter position (ddddd = **signed** decimal integer)
 :SER,p,a,c,h,d# | Rotator status report. Sent when the rotator motor stops or when requested by @SRR
-                |  p = current azimuth position in whole steps,  
-                |  a = Homed (1 = homing successful, 0 = homing failed)
-                |  c = dome circumference in whole steps
-                |  h = home position sensor location, in whole steps clockwise from true north
-                |  d = dead zone (smallest allowed movement in steps)
+|               |  p = current azimuth position in whole steps,  
+|               |  a = Homed (1 = homing successful, 0 = homing failed)
+|               |  c = dome circumference in whole steps
+|               |  h = home position sensor location, in whole steps clockwise from true north
+|               |  d = dead zone (smallest allowed movement in steps)
 :SES,p,l,o,c#   | Shutter status report. Sent when shutter motor stops or when requested by @SRS
-                |  p = position in steps
-                |  l = limit of travel (fully open position) in steps
-                |  o = state of open limit switch, 1=active, 0=inactive
-                |  c = state of closed limit switch, 1=active, 0=inactive
+|               |  p = position in steps
+|               |  l = limit of travel (fully open position) in steps
+|               |  o = state of open limit switch, 1=active, 0=inactive
+|               |  c = state of closed limit switch, 1=active, 0=inactive
 :left#          | The rotator is about to move to the left (counter-clockwise)
 :right#         | The rotator is about to move to the right (clockwise)
 :open#          | The shutter is about to move towards open
@@ -115,6 +117,7 @@ Sddddd          | Shutter position (ddddd = **signed** decimal integer)
 :BVddddd#       | Shutter battery volts in raw analogue-to-digital units (ADUs), range [0..1023].
 :Rain#          | Rain detected (shutter will auto-close)
 :RainStopped#   | Rain detector was previously indicating rain but has now stopped doing so.
+:Volts#         | Emitted every ~30 seconds while shutter battery voltage is below the configured threshold set by `@BWS`.
 
 ### Notes on Events
 
@@ -126,6 +129,7 @@ Motors can move for a variety of reasons, including:
 
 - because the user is pressing the toggle switch
 - a weather shutdown event
+- shutter auto-close on low battery
 
 If that happens, all the normal events will be sent, including direction notification, position updates and finally a status report when the movement stops.
 Therefore, applications must be prepared to accept event notifications even if they are not currently requesting anything.
@@ -137,5 +141,18 @@ Therefore, applications must be prepared to accept event notifications even if t
 It is a near certainty that other undocumented output may be produced and the host application must be constructed in such a way that this output is ignored. Undocumented output will change from version to version, so do not rely on any observed undocumented behaviour.
 
 **Undocumented/Diagnostic output should not be relied upon by a client application for any purpose as it may change without notice**.
+
+## Firmware Compatibility Notes ##
+
+Different firmware versions support different features.
+When using these features, clients should read the firmware version (`@FRR`, `@FRS`) as a first action and adapt appropriately.
+
+Introduced | Deprecated | Feature
+-----------|------------|--------
+3.4.0      | -          | Shutter Auto-close on low battery volts (`@BRS`, `@BWS`)
+3.4.0      | -          | `:Volts#` low battery notification
+3.2.0      | -          | High Precision Slew to step position (`@GSP`)
+3.0.0      | -          | All other features herein documented
+
 
 [Events]: #EventNotifications "Notifications that can occur at any time"
