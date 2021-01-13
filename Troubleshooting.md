@@ -1,5 +1,35 @@
 # Troubleshooting Issues
 
+## Shutter Stops "half way" When Opening or Closing
+
+Possible causes:
+
+1. Mechanical slippage in the motor gearing - fix the mechanical issue
+2. Low battery volts, causing the Arduino to crash or reboot
+3. Poor electrical connection in the wiring
+
+We have had several users report that the shutter "stops half way" when opening or closing.
+Generally, this turns out to be because the battery is deficient, or because there is a wiring fault.
+
+### Suggested troubleshooting steps
+
+- Check your battery volts with a multi-meter while _disconnected from the charger_.
+The voltages shoule be within the following ranges.
+**Note** that *discharging a battery below the minimum allowed voltage normally causes permanent damage or degradation*.
+
+  - LiFePO4 4S/12V battery - Minimum 10V, nominal 12V - 12.8V, fully charged 14.6V
+  - Sealed Lead-Acid (SLA) 6S/12V - Minimum 10.5V, nominal 12.6V, fully charged 13.2V - 14.0V (varies, check data sheet)
+  - Other - see [Wikipedia: Comparison of Battery Types][wiki-battery]
+
+- Tighten screws on terminal blocks, sometimes these work loose with vibration.
+- Check condition of all cables and replace if necessary
+
+In firmware version 4.0.0 we introduced an "auto-close on low battery" feature which may help to prevent over-discharge.
+When using this feature, the low voltage threshold should allow a generous margin above the minimum.
+The auto-close should happen while the battery still has enough charge to close the shutter.
+You will have to determine this by trial and error.
+The feature is disabled by default and needs to be enabled by configuring a minimum voltage threshold.
+
 ## Shutter Doesn't Fully Close
 
 Possible causes:
@@ -115,3 +145,4 @@ Note: if there is inconsistent operation when controlled by software vs. the tog
 [reset]: Reset-to-factory-Defaults.md "How to reset the firmware to factory defaults"
 [open-close-sensor]: Shutter-Open-and-Closed-Sensor-Magnet-Positioning.md "How to install or adjust the open/closed sensors and magnets"
 [firmware-protocol]: Firmware-Protocol.md "Full list of firmware commands"
+[wiki-battery]: https://en.wikipedia.org/wiki/Comparison_of_commercial_battery_types "Wikipedia: Comparison of Common Battery Types"
