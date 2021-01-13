@@ -50,7 +50,7 @@ Unless otherwise specified, the range of step values is 0 to 4,294,967,295 (2^32
 Due to firmware resource constraints, range checking for "sensible settings" is left to driver and application developers.
 If in doubt, the ASCOM driver (open source) serves as a reference implementation.
 
-This table is valid for firmware version 3.3.0 or later.
+This table is valid for firmware version 4.0.0 or later.
 
 Cmd | Targets | Parameter | Default | Min | Max | Response   | Example    | Description
 --- | ------- | --------- | ------- | --- | --- | ---------- | ---------- | -----------------------------------------------------------------------------
