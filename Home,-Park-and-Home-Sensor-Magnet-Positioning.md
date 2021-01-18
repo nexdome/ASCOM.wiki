@@ -1,3 +1,5 @@
+# Home, Park and Home Sensor Magnet Positioning
+
 The NexDome Rotator control system defines two well-known positions:
 
 1. The **Home Sensor Azimuth**
@@ -17,7 +19,7 @@ Client applications are free to introduce the concept of a home position at the 
 
 ## Home Sensor Azimuth
 
-The Home sensor azimuth is a fixed reference point from which to measure the absolute rotation position, or azimuth. Azimuth is measured from true north and increases clockwise. It can be anywhere around the dome circumference and the control software needs to be configured correctly. 
+The Home sensor azimuth is a fixed reference point from which to measure the absolute rotation position, or azimuth. Azimuth is measured from true north and increases clockwise. It can be anywhere around the dome circumference and the control software needs to be configured correctly.
 
 The home position depends on several variables:
 
@@ -43,7 +45,7 @@ In a new installation, we can arrange for the home position to be at azimuth 0. 
 
 First, you need to find the direction of true north (not magnetic north) from the centre of your dome.  True North can be found by a shadow cast at local noon, by sighting on a star known to be near the northern meridian at night, or by taking a compass reading on magnetic north and adjusting for your local magnetic deviation. Once you have a position, mark it as you may need to return to it several times as you make adjustments.
 
-Once you have your dome slit facing true north, you can place the home sensor magnet on the moving part of the dome, so that it aligns with the sensor on the rotator drive unit. Fix the magnet temporarily to begin with, in case you need to make adjustments. You could use "Blu Tack" or equivalent, sticky tape, or some other means of temporary fixing. This will give you a position accurate to within a few degrees. 
+Once you have your dome slit facing true north, you can place the home sensor magnet on the moving part of the dome, so that it aligns with the sensor on the rotator drive unit. Fix the magnet temporarily to begin with, in case you need to make adjustments. You could use "Blu Tack" or equivalent, sticky tape, or some other means of temporary fixing. This will give you a position accurate to within a few degrees.
 
 If you are lucky, this position may be "good enough". However, the magnetic field of the magnet is both invisible and of unknown size, so while the sensor may look aligned visually, you may discover that it actually triggers the sensor some distance before it comes into alignment. This is why the dome always approaches the home position in the clockwise direction. It is looking for the first point at which the magnetic field will trigger the sensor and to get consistent results, it must always approach from the same direction.
 
@@ -84,3 +86,62 @@ Alternatively, you can instruct your dome control software to issue the `SetPark
 ## Changing Software settings
 
 Please note that the ASCOM driver settings only take effect after all clients have disconnected. Therefore, after changing any configuration settings, your should always disconnect all client software from the driver (at which point it will exit). The next time the driver is loaded, the new settings will take effect.
+
+## Related Questions
+
+### Why isn't there a way to calibrate the number of steps per rotation?
+
+Calibration is a double-edged sword.
+On one hand it can be easy and requires little thought or effort.
+On the other hand, the value obtained from the (relatively) low-precision sensor used by NexDome would probably not give the exact number of steps per rotation.
+One motor step translates to only 0.00654° of azimuth.
+This would be challenging to measure with a bar magnet and hall-effect transistor and the physics of toothed gear systems moving an inertial mass.
+The small error in measurement would would introduce a slow 'drift' in position over time.
+
+In a stock NexDome installation, the toothed track always has the same number of teeth - 288.
+The stepper motor is a fixed angular rotation per step and the gearbox ratio is known.
+Therefore there is a fixed mechanical relationship between motor steps and angular dome rotation.
+The number of steps per rotation can be computed exactly with no error.
+One complete dome rotation of 360° will always take exactly 55080 steps.
+There is never a need to recalibrate this value as it is a fixed gear ratio.
+
+The firmware adopts a compromise between these two positions.
+There is no calibration procedure for the "number of steps per rotation" (circumference) because this is a fixed value that can be computed in advance and simply entered into the firmware.
+There is no advantage to measuring this value; that would only introduce innacuracies due to the measurement process.
+There is, however, a need to establish absolute positioning in the real world.
+This is achieved using the "Find Home" (`@GHR`) command.
+This process uses a consistent approach (clockwise) to minimize any measurement error.
+This is something you might do only once, or perhaps once at the start of each observing session for a remotely operated installation.
+Provided the dome mechanics are working correctly, this should provide reliable and accurate operation.
+
+For custom installations, there is still no need to calibrate because the required number of steps per rotation is always exactly determined by the number of teeth in the toothed rack.
+The firmware repository contains an [Excel spreadsheet for computing the number of steps per rotation][excel].
+Simply count the number of teeth in your toothed rack, enter that number into the spreadsheet and read off the number of whole steps per rotation.
+This value can be programmed into the firmware using `@RWR,nnnnn` ("range write rotator", nnnnn is an integer number of whole steps).
+Test your settings to make sure they work, then when you are happy, use `@ZWR` to save the settings.
+
+### Why doesn't the azimuth value reset as the dome rotates through the home sensor?
+
+For a dome with a friction drive, DC motors or a friction-driven azimuth encoder, this is absolutely necessary because there will be slippage between the drive mechanism and the dome and/or azimuth encoder.
+However, the NexDome drive system uses stepper motors and a fixed gear ratio between the motors and the dome rotation.
+Therefore, a complete rotation always takes exaclty the same number of steps and there is no need to reset the azimuth each time around.
+In a geared system, there will be small positioning errors due to backlash.
+However this error is constrained to small values and will not accumulate over time.
+
+The criticism of stpper motor systems is: "The motor can lose steps".
+This is true, but to say that "bad engineering produces bad results" is a tautology.
+Any badly designed system will give bad results.
+A properly engineered stepper motor system can be relied upon to never lose steps.
+The NexDome rotator uses NEMA 17 geared stepper drive which produces 240kgcm torque.
+This probably translates to in excess of 100 kg of force pushing on the dome.
+The firmware uses an acceleration curve ("soft start") so that the stepper motor is not overloaded by the inertia of the dome.
+The motor should always be well within its specifications.
+"Lost steps" should never happen in this system and if they do, something is badly wrong.
+
+The design philosophy for the NexDome software is that it assumes that the mechanics are working properly and does not try to create "software victories over bad mechanics".
+In general, automation does not solve underlying mechanical issues, so any slippage must be solved mechanically.
+The software will then give you reliable and repeatable operation.
+
+If for any reason positioning is compromised (e.g. a physical collision causes the motors to stall or teeth to slip) then it can be easily restored using a `Find Home` command (`@GHR`). Note: the software does not attempt to recover from "exceptional conditions". If something has gone wrong, then operator intervention is required.
+
+[excel]: https://github.com/nexdome/Firmware/blob/master/Gear%20and%20Step%20Calculator.xlsx "Gear and Step Calculator"
