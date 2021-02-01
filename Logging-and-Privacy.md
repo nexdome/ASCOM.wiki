@@ -5,7 +5,7 @@
 Some users may find this undesirable for a variety of reasons.
 We will explain here how the process works and how to reconfigure and/or disable it completely.
 You, the end user, are in complete control.
-If you wish to disable to modify logging, please see the [Privacy](#privacy) section below.
+If you wish to disable or modify logging, please see the [Privacy](#privacy) section below.
 
 We generally require cloud logging to be enabled for alpha and beta builds as a condition of early access.
 Users of release builds may leave it enabled or disable it as they prefer.
@@ -101,13 +101,13 @@ It's that simple.
 #### Controlling Individual Log Targets
 
 `NLog` has the ability to write to multiple targets.
-By default, we write to three log targets:
+The configuration that we ship with the driver writes to three log targets by default:
 
 1. Our cloud log collector (Seq)
 2. To a text file on your hard drive
-3. The the "debug" output stream, which lets you view log data live using a program such as DebugView (SysInternals) or LogFusion (Binary Fortress).
+3. To the "debug" output stream, which lets you view log data live using a program such as DebugView (SysInternals) or LogFusion (Binary Fortress).
 
-We can see this configuration in the `<Rules>` section of the `NLog.config` file:
+You can see this configuration in the `<Rules>` section of the `NLog.config` file:
 
 ```lang=xml
   <rules>
