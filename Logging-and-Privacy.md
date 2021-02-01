@@ -37,7 +37,7 @@ The driver sends log output to this service, and lets us view and query it for u
 This not only lets as find past errors, but also to view live log data with contextual information.
 For example, if we log an _exception_ (error) then we get a _stack trace_ in out log output, that shows us the path through the code to the point where the error happend:
 
-![SEQ log data showing an exception with stack trace](assets/seq-stack-trace.png)
+![SEQ log data showing an exception with stack trace](assets/seq-stack-trace.PNG)
 
 This makes it much easier for us to work effectively with users to resulve problems.
 
@@ -54,13 +54,13 @@ We use the following technologies as part of our logging strategy:
 
 The end result is a web page where we can view live log data:
 
-![SEQ log output](assets/seq-events.png)
+![SEQ log output](assets/seq-events.PNG)
 
 One of the log events is shown expanded, and you can see that it contains quite a bit of rich data, including information about the system state, any variables that we chose to include in the log entry, and the name of the machine and logged in user where the log entry was generated.
 
 We also get a dashboard view that gives us a high level view of what's happening:
 
-![SEQ NexDome Dashboard](assets/seq-dashboard.png)
+![SEQ NexDome Dashboard](assets/seq-dashboard.PNG)
 
 We can control the logging verbosity at the server, so that clients only send the minimum required amount of log data.
 During pre-release alpha- and beta-test phases, or when troubleshooting issues, we can increase the verbosity to gather more data.
